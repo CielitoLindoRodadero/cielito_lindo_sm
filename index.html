@@ -309,6 +309,7 @@
       box-shadow: var(--shadow);
       transition: var(--transition);
       backdrop-filter: blur(4px);
+      cursor: pointer;
     }
     .card:hover{
       transform: translateY(-6px);
@@ -437,6 +438,54 @@
       background: var(--lila);
       transform: scale(1.4);
       box-shadow: 0 4px 10px rgba(140,92,255,0.14);
+    }
+
+    /* Image modal */
+    .modal{
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal.active{
+      display: flex;
+    }
+    .modal-content{
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+      background: #000;
+    }
+    .modal-content img{
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 80vh;
+      object-fit: contain;
+    }
+    .close-modal{
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+    .close-modal:hover{
+      background: rgba(255,255,255,0.2);
     }
 
     /* About */
@@ -704,10 +753,10 @@
         <div class="card">
           <div style="padding:0">
             <strong>📍 <span data-t="location.address">Calle 8 #2-71, Rodadero, Santa Marta</span></strong>
-            <p style="margin:8px 0 0 0;color:var(--muted);font-size:.9rem"><span data-t="location.hours">Miércoles a Lunes: 5:00pm - 11:00pm • Martes cerrado</span></p>
-            <p style="margin:8px 0 0 0;color:var(--muted);font-size:.9rem"><span data-t="location.tel">Tel:</span> <a href="tel:+573001234567" style="color:var(--lila)">+57 300 123 4567</a></p>
+            <p style="margin:8px 0 0 0;color:var(--muted);font-size:.9rem"><span data-t="location.hours">Miércoles a Lunes: 5:00pm - 10:30pm • Martes cerrado</span></p>
+            <p style="margin:8px 0 0 0;color:var(--muted);font-size:.9rem"><span data-t="location.tel">Tel:</span> <a href="tel:+573046729665" style="color:var(--lila)">+57 304 672 9665</a></p>
             <div style="margin-top:16px">
-              <a class="cta primary" href="https://www.google.com/maps/search/?api=1&query=Calle+8+%232-71+Rodadero+Santa+Marta" target="_blank" data-t="location.map">Abrir en Maps</a>
+              <a class="cta primary" href="https://maps.app.goo.gl/AxnWEVqwr5JKJVXP9?g_st=ipc" target="_blank" data-t="location.map">Abrir en Maps</a>
             </div>
           </div>
         </div>
@@ -729,6 +778,14 @@
   <a id="waBtn" class="wa" href="#" target="_blank" aria-label="Pedir por WhatsApp">
     <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
   </a>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="modal">
+    <button class="close-modal" id="closeModal">×</button>
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="">
+    </div>
+  </div>
 
   <script>
     // TRADUCCIONES
@@ -760,7 +817,7 @@
         'about.text': '🌸 <strong>Cielito Lindo</strong> nació en Santa Marta como un homenaje a los colores, la música y la tradición de México. Surge del deseo de traer a la costa caribeña un espacio donde cada detalle —desde la decoración hasta las recetas— cuente una historia. Aquí celebramos el encuentro de culturas, el calor de nuestra gente y la alegría de compartir alrededor de la mesa. Te invitamos a sentir México con calma y sabor.',
         'location.title': 'Ubicación y horarios',
         'location.address': 'Calle 8 #2-71, Rodadero, Santa Marta',
-        'location.hours': 'Miércoles a Lunes: 5:00pm - 11:00pm • Martes cerrado',
+        'location.hours': 'Miércoles a Lunes: 5:00pm - 10:30pm • Martes cerrado',
         'location.tel': 'Tel:',
         'location.map': 'Abrir en Maps',
         'footer.tagline': 'Auténtica comida mexicana… y rápida pa\' tus antojos'
@@ -792,7 +849,7 @@
         'about.text': '🌸 <strong>Cielito Lindo</strong> was born in Santa Marta as a tribute to the colors, music, and traditions of Mexico. It emerged from the desire to bring a Caribbean coastal space where every detail — from decor to recipes — tells a story. Here we celebrate cultural encounters, the warmth of our people, and the joy of sharing around the table. We invite you to feel Mexico with calm and flavor.',
         'location.title': 'Location & Hours',
         'location.address': 'Calle 8 #2-71, Rodadero, Santa Marta',
-        'location.hours': 'Wednesday to Monday: 5:00pm - 11:00pm • Closed on Tuesdays',
+        'location.hours': 'Wednesday to Monday: 5:00pm - 10:30pm • Closed on Tuesdays',
         'location.tel': 'Phone:',
         'location.map': 'Open in Maps',
         'footer.tagline': 'Authentic Mexican food... and quick for your cravings'
@@ -800,7 +857,7 @@
     };
 
     // CONFIG
-    const PHONE = '573001234567';
+    const PHONE = '573046729665';
 
     let currentLang = 'es';
 
@@ -850,21 +907,36 @@
     function render(cards){
       grid.innerHTML = '';
       cards.forEach(item => {
-        const desc = currentLang === 'es' ? item.desc : (item.cat === 'antojitos' || item.cat === 'tacos') ? 'With protein options.' : item.desc;
-        const proteinList = (item.cat === 'antojitos' || item.cat === 'tacos') ? (currentLang === 'es' ? PROTEINAS.join(', ') : PROTEINAS_EN.join(', ')) : '';
+        const desc = currentLang === 'es' ? item.desc : item.desc;
+        
+        // No mostrar proteínas para antojitos excepto para Río de Tacos
+        const proteinList = (item.cat === 'tacos' || item.name.includes('Tacos')) ? 
+          (currentLang === 'es' ? PROTEINAS.join(', ') : PROTEINAS_EN.join(', ')) : '';
+          
         const card = document.createElement('article');
         card.className = 'card';
         card.dataset.cat = item.cat;
         card.dataset.name = item.name;
+        card.dataset.img = item.img;
         card.innerHTML = `
           <div class="price">$${money(item.price)}</div>
-          <div class="media"><img src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1600891964599-f61ba0e24092';"></div>
+          <div class="media"><img src="${item.img}" alt="${item.name}"></div>
           <div class="body">
             <h4>${item.name}</h4>
             <p>${desc}</p>
             ${proteinList ? `<p style="margin:8px 0 0 0; font-size:.85rem; color:var(--muted)"><strong>${currentLang === 'es' ? 'Proteínas:' : 'Proteins:'}</strong> ${proteinList}</p>` : ''}
           </div>
         `;
+        
+        // Add click event to show image modal
+        card.addEventListener('click', function() {
+          const modal = document.getElementById('imageModal');
+          const modalImg = document.getElementById('modalImage');
+          modalImg.src = this.dataset.img;
+          modalImg.alt = this.dataset.name;
+          modal.classList.add('active');
+        });
+        
         grid.appendChild(card);
       });
     }
@@ -976,6 +1048,28 @@
     
     // Start auto-slide after 5 seconds and repeat every 7 seconds
     setInterval(autoTick, 7000);
+    
+    // Image modal functionality
+    const modal = document.getElementById('imageModal');
+    const closeModal = document.getElementById('closeModal');
+    
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+    
+    // Close with escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        modal.classList.remove('active');
+      }
+    });
     
     // Initialize
     render(DATA);
