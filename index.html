@@ -384,11 +384,11 @@
       overflow: hidden;
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
-      height: 240px;
+      height: 320px;
     }
     .carousel-track{
       display: flex;
-      transition: transform 1s ease-out;
+      transition: transform 1.2s ease-out;
       height: 100%;
     }
     .carousel-item{
@@ -401,7 +401,7 @@
     }
     .carousel-item img{
       width: 100%;
-      height: 150px;
+      height: 200px;
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 12px;
@@ -411,24 +411,25 @@
     .carousel-item h3{
       margin: 0 0 6px 0;
       color: var(--accent-1);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 800;
+      line-height: 1.4;
     }
     .carousel-item p{
       margin: 4px 0 0 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 1rem;
       line-height: 1.5;
     }
     .carousel-controls{
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       margin-top: 12px;
     }
     .dot{
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: rgba(255,255,255,0.12);
       cursor: pointer;
@@ -436,7 +437,7 @@
     }
     .dot.active{
       background: var(--lila);
-      transform: scale(1.4);
+      transform: scale(1.5);
       box-shadow: 0 4px 10px rgba(140,92,255,0.14);
     }
 
@@ -540,14 +541,10 @@
       border: 1px solid var(--line);
       box-shadow: 0 8px 24px rgba(0,0,0,0.3);
     }
-    .map img{
+    .map iframe{
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-    .map:hover img{
-      transform: scale(1.05);
+      border: 0;
     }
 
     footer{
@@ -598,6 +595,25 @@
     }
 
     /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .carousel{
+        height: 300px;
+      }
+      .carousel-item img{
+        height: 180px;
+      }
+      .carousel-item h3{
+        font-size: 1.2rem;
+      }
+      .carousel-item p{
+        font-size: 0.95rem;
+      }
+      .dot{
+        width: 12px;
+        height: 12px;
+      }
+    }
+
     @media (min-width: 480px) {
       .menu-grid{
         grid-template-columns: repeat(2,1fr);
@@ -636,10 +652,10 @@
         font-size: 1.6rem;
       }
       .carousel{
-        height: 260px;
+        height: 340px;
       }
       .carousel-item img{
-        height: 160px;
+        height: 220px;
       }
     }
   </style>
@@ -728,6 +744,14 @@
                 <p style="margin-top:8px"><strong data-t="promo.offer3.family">Ideal para compartir en familia.</strong></p>
               </div>
             </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Promo 4">
+              <div class="text">
+                <h3 style="color:var(--accent-1);margin-top:0" data-t="promo.offer4.title">Fiesta de Salchipapas</h3>
+                <p style="color:var(--muted)" data-t="promo.offer4.desc">Martes y miércoles, doble porción de papas gratis con cualquier pedido grande.</p>
+                <p style="margin-top:8px"><strong data-t="promo.offer4.party">¡Ven y celebra con nosotros!</strong></p>
+              </div>
+            </div>
           </div>
         </div>
         <div class="carousel-controls" id="carouselDots"></div>
@@ -760,7 +784,13 @@
             </div>
           </div>
         </div>
-        <div class="map"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop" alt="Fachada" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="map">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.476797880339!2d-74.0794456!3d11.0056438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef43328a70e1d8f%3A0x56d1b7a0b1b3b3b3!2sCalle%208%20%232-71%2C%20Rodadero%2C%20Santa%20Marta!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
       </div>
     </section>
 
@@ -813,6 +843,9 @@
         'promo.offer3.title': 'Noche de Tacos',
         'promo.offer3.desc': 'Viernes y sábado, lleva 12 tacos por solo $65,000.',
         'promo.offer3.family': 'Ideal para compartir en familia.',
+        'promo.offer4.title': 'Fiesta de Salchipapas',
+        'promo.offer4.desc': 'Martes y miércoles, doble porción de papas gratis con cualquier pedido grande.',
+        'promo.offer4.party': '¡Ven y celebra con nosotros!',
         'about.title': 'Sobre Nosotros',
         'about.text': '🌸 <strong>Cielito Lindo</strong> nació en Santa Marta como un homenaje a los colores, la música y la tradición de México. Surge del deseo de traer a la costa caribeña un espacio donde cada detalle —desde la decoración hasta las recetas— cuente una historia. Aquí celebramos el encuentro de culturas, el calor de nuestra gente y la alegría de compartir alrededor de la mesa. Te invitamos a sentir México con calma y sabor.',
         'location.title': 'Ubicación y horarios',
@@ -845,6 +878,9 @@
         'promo.offer3.title': 'Taco Night',
         'promo.offer3.desc': 'Friday and Saturday, get 12 tacos for only $65,000.',
         'promo.offer3.family': 'Perfect for family gatherings.',
+        'promo.offer4.title': 'Poutine Party',
+        'promo.offer4.desc': 'Tuesday and Wednesday, free extra portion of fries with any large order.',
+        'promo.offer4.party': 'Come celebrate with us!',
         'about.title': 'About Us',
         'about.text': '🌸 <strong>Cielito Lindo</strong> was born in Santa Marta as a tribute to the colors, music, and traditions of Mexico. It emerged from the desire to bring a Caribbean coastal space where every detail — from decor to recipes — tells a story. Here we celebrate cultural encounters, the warmth of our people, and the joy of sharing around the table. We invite you to feel Mexico with calm and flavor.',
         'location.title': 'Location & Hours',
@@ -1046,8 +1082,8 @@
     // Build dots first
     buildDots();
     
-    // Start auto-slide after 5 seconds and repeat every 7 seconds
-    setInterval(autoTick, 7000);
+    // Start auto-slide after 5 seconds and repeat every 8 seconds
+    setInterval(autoTick, 8000);
     
     // Image modal functionality
     const modal = document.getElementById('imageModal');
